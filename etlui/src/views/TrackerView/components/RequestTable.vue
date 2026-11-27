@@ -31,8 +31,8 @@
             {{ formatTime(req.timestamp) }}
           </TableCell>
           <TableCell class="px-4 py-2">
-            <!-- A job launch shows its job's end, not its 202 -->
-            <Badge class="font-semibold" :class="statusColor(req.job_status ?? req.status_code)">{{ req.job_status ?? req.status_code }}</Badge>
+            <!-- A job launch shows its job's end, not its 202: a failed job its code (422, 404, 500) -->
+            <Badge class="font-semibold" :class="statusColor(req.job_error_code ? 'error' : (req.job_status ?? req.status_code))">{{ req.job_error_code ?? req.job_status ?? req.status_code }}</Badge>
           </TableCell>
           <TableCell class="px-4 py-2 text-right font-mono text-xs text-foreground">
             {{ req.duration_ms.toFixed(2) }}

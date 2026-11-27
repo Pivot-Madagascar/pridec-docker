@@ -53,8 +53,10 @@ export interface RequestLog {
   client_host: string | null
   // Job started or read by this request (from its JSON response), if any.
   job_id: string | null
-  // Status of that job while its record exists (24 h); the list leaves out jobs not ended yet.
+  // Status of that job while its record exists (30 days); the list leaves out jobs not ended yet.
   job_status?: string | null
+  // When that job failed: 404 missing input file, 422 data refused by a check, 500 anything else (the launch was 202).
+  job_error_code?: number | null
   // Set when the request raised an unhandled exception (status 500).
   error: string | null
   // Why the pipeline gate refused it (409); code 'confirmation_required' when it asked for confirm=true.

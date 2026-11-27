@@ -4,7 +4,7 @@ from datetime import datetime
 
 from etlhub.core.celery_app import celery_app
 from etlhub.core.job_context import current_test_mode, job_pass_config, pipeline_test_mode
-from etlhub.domain.exceptions import ETLException
+from etlhub.domain.exceptions import ETLException, ValidationError
 from etlhub.application.use_cases.etl_use_cases import ETL_JOBS, notify_webhook, run_etl_job
 from etlhub.infrastructure.forecast_runner import run_rscript
 from etlhub.infrastructure.job_store import JobStore
@@ -16,12 +16,29 @@ from etlhub.infrastructure.webhook_notifier import HttpWebhookNotifier
 logger = logging.getLogger(__name__)
 
 
-def _update_task_status(job_store: JobStore, job_id: str, status: str, message: str = None):
+def _error_code(e: BaseException) -> int:
+    """HTTP-like code of a failed job, shown by the tracking page instead of its launch's 202 (owner's decision,
+    2026-11-27): a missing input file 404, data refused by a check 422, anything else 500. Walks the causes:
+    run_etl_job wraps the script's error in an ETLException."""
+    from etl.scripts.validate_inputs import ValidationError as InputsInvalid  # validate_inputs' own, no message
+    while e is not None:
+        if isinstance(e, FileNotFoundError):
+            return 404
+        if isinstance(e, (ValueError, ValidationError, InputsInvalid)):
+            return 422
+        e = e.__cause__
+    return 500
+
+
+def _update_task_status(job_store: JobStore, job_id: str, status: str, message: str = None,
+                        error_code: int | None = None):
     task_status = job_store.get(job_id) or {"job_id": job_id}
     task_status.setdefault("started", datetime.now().isoformat())  # set when the worker starts, not at launch
     task_status["status"] = status
     if message:
         task_status["message"] = message
+    if error_code:
+        task_status["error_code"] = error_code
     job_store.set(job_id, task_status)
     if status in ("success", "error"):
         try:
@@ -64,7 +81,7 @@ def _run(job_id: str, task_name: str, run_fn, webhook_url: str | None) -> None:
             etl_events.publish_log(job_id, "ERROR", tb)
         except Exception as pub_error:
             logger.warning("Could not publish the error log of %s: %s", job_id, pub_error)
-        _update_task_status(job_store, job_id, "error", str(e))
+        _update_task_status(job_store, job_id, "error", str(e), _error_code(e))
         notify_webhook(webhook_url, job_id, "error", str(e), HttpWebhookNotifier())
         raise
 

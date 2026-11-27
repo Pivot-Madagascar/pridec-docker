@@ -98,6 +98,31 @@ def test_a_job_that_returns_a_message_ends_with_it(monkeypatch, job_store, webho
     assert webhooks[-1]["status"] == "success"
 
 
+def _inputs_invalid():
+    from etl.scripts.validate_inputs import ValidationError
+    return ValidationError(errors=["ERROR: missing predictor variables"], messages=[])
+
+
+@pytest.mark.parametrize("cause, code", [
+    (lambda: FileNotFoundError("Required input file not found: test/input/config.json"), 404),
+    (lambda: ValueError("external_data.csv shares no orgUnit with disease_data.json"), 422),
+    (_inputs_invalid, 422),
+    (lambda: RuntimeError("DHIS2 answered 502"), 500),
+])
+def test_a_failed_job_records_the_code_the_tracking_page_shows(monkeypatch, job_store, webhooks, cause, code):
+    """Its launch answered 202 before it ran: the job's own code (owner's decision, 2026-11-27) is kept on its record."""
+    from etlhub.domain.exceptions import ETLException
+
+    def fail(*args, **kwargs):
+        raise ETLException("validate_inputs failed") from cause()  # as run_etl_job wraps the script's error
+    monkeypatch.setattr(tasks, "run_etl_job", fail)
+
+    with pytest.raises(ETLException):
+        tasks.task_etl.run("validate_inputs", "validate_inputs_1")
+
+    assert (job_store.get("validate_inputs_1")["status"], job_store.get("validate_inputs_1")["error_code"]) == ("error", code)
+
+
 def test_a_gate_error_at_the_end_does_not_turn_a_success_into_an_error(monkeypatch, job_store, webhooks):
     # In test mode the gate lives in Redis: a Redis error must not mark a successful job as failed.
     class BrokenGate:

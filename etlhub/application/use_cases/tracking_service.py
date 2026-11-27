@@ -18,12 +18,13 @@ class TrackingService:
         self._gate = gate
 
     def _with_job_status(self, log: dict) -> dict:
-        """job_status from the job record (Redis, 30 days): None without a job_id or once it expired.
+        """job_status and job_error_code from the job record (Redis, 30 days): None without a job_id or once it expired.
 
         A killed worker leaves its job "running" until DELETE /pipeline/lock sets it to error.
         """
         job = self._job_repo.get(log["job_id"]) if log.get("job_id") else None
-        return {**log, "job_status": job.get("status") if job else None}
+        return {**log, "job_status": job.get("status") if job else None,
+                "job_error_code": job.get("error_code") if job else None}
 
     def list_requests(self, limit: int = 50, endpoint: str | None = None) -> list[RequestLog]:
         recent = self._request_tracker.list_recent(limit, endpoint, self._gate.current_mode())

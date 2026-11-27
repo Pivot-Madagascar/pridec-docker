@@ -215,6 +215,22 @@ describe('TrackerView', () => {
     expect(wrapper.find('[data-test="live-badge"]').exists()).toBe(false)
   })
 
+  it('shows the code of a failed job, its launch only as started', async () => {
+    const failed = { ...row('f', '/validate_inputs', 'validate_inputs_7fae9f43'), job_status: 'error', job_error_code: 422 }
+    listRequests.mockResolvedValue({ data: [failed] })
+    getJobLogs.mockResolvedValue({ data: { job_id: 'validate_inputs_7fae9f43', status: 'error', message: 'validate_inputs failed', logs: '' } })
+    const wrapper = mount(TrackerView)
+    await flushPromises()
+
+    expect(wrapper.find('tbody tr').text()).toContain('422')
+    expect(wrapper.find('tbody tr').text()).not.toContain('error')
+
+    await openDetail(wrapper, failed)
+
+    expect(wrapper.find('[data-test="job-error-code"]').text()).toBe('422')
+    expect(wrapper.find('[data-test="job-started"]').text()).toBe('202 · job started')
+  })
+
   it('shows why the pipeline refused a request, though it started no job', async () => {
     const refused = { ...row('r', '/build_analytics'), status_code: 409, reason: 'build_analytics needs step data_import done first' }
     listRequests.mockResolvedValue({ data: [refused] })

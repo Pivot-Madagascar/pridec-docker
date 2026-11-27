@@ -77,6 +77,15 @@ def test_job_launches_show_only_once_the_job_ended(job_store):
     assert requests.mode == "production"  # the requests of the current mode only
 
 
+def test_a_failed_job_shows_its_error_code_beside_its_launch_s_202(job_store):
+    job_store.set("validate_inputs_00000001", {"status": "error", "error_code": 422})
+    requests = Requests([{**_log("r1", "validate_inputs_00000001"), "mode": "production"}])
+
+    shown = TrackingService(requests, job_store, open_gate()).get_request("r1")
+
+    assert (shown.status_code, shown.job_status, shown.job_error_code) == (202, "error", 422)
+
+
 def test_a_request_of_the_other_mode_is_not_found(job_store):
     requests = Requests([{**_log("p"), "mode": "production"}, {**_log("legacy")}, {**_log("t"), "mode": "test"}])
     service = TrackingService(requests, job_store, open_gate())
