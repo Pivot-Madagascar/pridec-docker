@@ -6,6 +6,8 @@ chosen variable (pridec_gee computes a source's variables together, and returns 
 a post per chosen variable of its own values only: a variable not chosen is never posted. A failed post does not stop
 the others (independent variables; CREATE_AND_UPDATE: posting again is safe); the job ends in error if one failed.
 States in FetchedImports under "import_gee", per pass and mode; a new import replaces them whole.
+In test mode (a dry run: nothing written) the values of each variable imported are kept too, under "import_gee_values",
+for the test forecast (etl_use_cases.overlay_test_imports); a new import replaces only its variables' values.
 ponytail: GEE setup copied from the script; a change to one must be made to the other.
 """
 import logging
@@ -21,6 +23,7 @@ from etlhub.application.use_cases.ingestion_service import available_gee_variabl
 logger = logging.getLogger("import_gee")
 
 TASK = "import_gee"
+VALUES = "import_gee_values"  # test mode only: the values a dry run did not write
 OU_LEVEL = 6  # fokontany, hardcoded as in the script
 
 
@@ -83,6 +86,10 @@ def import_gee(imports: FetchedImports) -> None:
                 states[name] = _state("failed", dry_run, str(e))
                 failed.append(name)
         _save(imports, states)
+    if dry_run:  # DRYRUN = TEST MODE: what production would have written, as CREATE_AND_UPDATE keeps the other variables
+        done = {name for name, s in states.items() if s["status"] == "imported"}
+        imports.save(VALUES, [r for r in imports.load(VALUES) if r["dataElement"] not in done]
+                     + [r for r in rows if r["dataElement"] in done])
     if failed:
         raise RuntimeError(f"GEE import failed for {', '.join(failed)}")
 

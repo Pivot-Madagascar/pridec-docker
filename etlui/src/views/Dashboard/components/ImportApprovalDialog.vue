@@ -21,6 +21,10 @@
       </p>
       <section v-for="imp in imports" :key="imp.task" class="approval-section">
         <h4 class="approval-task">{{ labelOf(imp.task) }}</h4>
+        <p v-if="imp.from_pass" class="approval-carried" data-test="approval-carried">
+          Carried over from pass <span class="font-mono">{{ imp.from_pass }}</span>: fetched there, not in this pass.
+          Relaunch the import to fetch it again.
+        </p>
         <p v-if="!imp.elements.length" class="approval-empty" data-test="approval-empty">Nothing fetched in this pass: launch it first.</p>
         <Table v-else class="approval-table text-[0.8125rem]">
           <TableHeader>
@@ -179,9 +183,14 @@ const stateClass = (el: FetchedElement) =>
   color: var(--foreground);
 }
 
-.approval-empty {
+.approval-empty,
+.approval-carried {
   font-size: 0.8125rem;
   color: var(--muted-foreground);
+}
+
+.approval-carried {
+  margin-bottom: 0.5rem;
 }
 
 .approval-code {

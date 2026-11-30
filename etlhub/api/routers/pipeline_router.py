@@ -155,12 +155,15 @@ def skip_alerts(gate: PipelineGate = Depends(get_pipeline_gate)) -> dict[str, st
         "Per Pivot import (import_pivot_com, import_pivot_csb), the data elements of its last fetch in the pass shown "
         "and the caller's mode (kept in Redis; empty when never fetched there): rows fetched and the value check (flagged: empty, missing or negative values, or above "
         "100 cases per fokontany (COM) / 500 per CSB, with its message), and `post`: null until the approval posts it, then {status: posted | empty | failed, at, dry_run, "
-        "error} (reset by a new fetch of its import). Only the elements fetched are listed. Read only."
+        "error} (reset by a new fetch of its import). Only the elements fetched are listed. `from_pass`: for an import carried "
+        "over from another pass of the cycle and not fetched again in this one, the pass whose data is shown (also after "
+        "a failed relaunch); null otherwise. Read only."
     ),
     responses={200: {"content": {"application/json": {"example": {"imports": [{"task": "import_pivot_com", "elements": [
         {"data_element": "pridec_historic_COMMalaria", "rows": 279, "flagged": False,
          "text": "numNA: 0 | minimum value: 0 | maximum value: 36 | negative values: 0 | number of values: 279",
-         "error": None, "post": {"status": "posted", "at": "2026-11-23T15:40:12", "dry_run": True, "error": None}}]}]}}}}},
+         "error": None, "post": {"status": "posted", "at": "2026-11-23T15:40:12", "dry_run": True, "error": None}}],
+        "from_pass": None}]}}}}},
 )
 def fetched_imports(imports: FetchedImports = Depends(get_fetched_imports)) -> dict:
     return {"imports": fetch_pivot.fetched_imports(imports)}

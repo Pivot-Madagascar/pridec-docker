@@ -107,3 +107,26 @@ def test_the_list_has_every_variable_whether_the_pass_imports_it_and_its_last_st
     assert [(v["variable"], v["chosen"]) for v in listed] == [("a_1", True), ("b_2", False), ("c_3", True)]
     assert listed[0]["state"]["status"] == "imported"
     assert listed[2]["state"] is None  # chosen now, not imported yet
+
+
+def test_a_dry_run_keeps_the_values_of_the_variables_imported_for_the_test_forecast(job):
+    store, _, rows = job
+    store.save("import_gee_values", [_row("c_3"), {**_row("a_1"), "value": 0.1}])  # a previous import of the pass
+    rows["value"] = [_row("a_1"), _row("z_9"), _row("b_2")]  # c_3 not in this import, b_2's post fails
+
+    with pytest.raises(RuntimeError):
+        module.import_gee(store)
+
+    # a_1 replaced, c_3 kept (CREATE_AND_UPDATE keeps it in DHIS2), b_2 (failed) and z_9 (not chosen) never kept
+    assert sorted((r["dataElement"], r["value"]) for r in store.load("import_gee_values")) == [("a_1", 1.5), ("c_3", 1.5)]
+
+
+def test_production_keeps_no_values(job, monkeypatch):
+    store, _, rows = job
+    monkeypatch.setattr(module, "get_dry_run", lambda: False)
+    rows["value"] = [_row("a_1")]
+    module.get_gee_variables = lambda: ["a_1"]
+
+    module.import_gee(store)
+
+    assert store.load("import_gee_values") == []

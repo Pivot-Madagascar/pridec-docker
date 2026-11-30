@@ -964,6 +964,20 @@ class CheckpointStore:
                 self._carry_over(conn, p, carry_over, None, p["dry_run"])
         return {c: p[c] for c in _PASS_COLUMNS}
 
+    def carried_from(self, pass_id: str, item: str) -> list[str]:
+        """The passes a data_import item of pass_id was carried over from, nearest first (a pass may carry what it
+        carried itself): where FetchedImports finds the data of an import the pass did not run (fetched_imports.py)."""
+        chain = []
+        with self._transaction(read=True) as conn:
+            while row := conn.execute("SELECT detail FROM pipeline_events WHERE pass_id = ? AND event = 'carried_over'"
+                                      " AND step = 'data_import' AND item = ? ORDER BY id DESC LIMIT 1",
+                                      (pass_id, item)).fetchone():
+                pass_id = json.loads(row[0])["from_pass"]
+                if pass_id in chain:  # never seen: a guard against a loop in the journal
+                    break
+                chain.append(pass_id)
+        return chain
+
     def pass_config(self) -> dict | None:
         """The fixed configuration (PASS_CONFIG) of the active pass of the mode served; None without one.
         A launch hands it to its Celery job (tasks.py); script_config._get reads it here outside a Celery job."""

@@ -97,7 +97,7 @@ def fetched(tmp_path, monkeypatch, checkpoint_store, job_store, app):
                  ("import_pivot_com", "pridec_historic_COMMalaria", {"text": None, "flagged": True, "error": "too many"}),
                  ("import_pivot_csb", "pridec_historic_CSBMalaria", {"text": "numNA: 0", "flagged": False, "error": None}))}
     posts = []
-    store = SimpleNamespace(load=lambda task: saved.get(task, []), save=saved.__setitem__)
+    store = SimpleNamespace(load=lambda task: saved.get(task, []), save=saved.__setitem__, source=lambda task: None)
     from etlhub.core.dependencies import get_fetched_imports
     monkeypatch.setitem(app.dependency_overrides, get_fetched_imports, lambda: store)  # the API's
     monkeypatch.setattr(tasks, "RedisFetchedImports", lambda: store)  # the worker's

@@ -530,8 +530,9 @@ describe('Dashboard', () => {
       error: flagged ? `Potential errors in data to be imported: 1 orgUnits exceed case threshold of 100. ${text(164)}` : null
     })
     getFetchedImports.mockResolvedValue([
-      { task: 'import_pivot_com', elements: [el('pridec_historic_COMMalaria', false), el('pridec_historic_COMRespinf', true)] },
-      { task: 'import_pivot_csb', elements: [] }
+      { task: 'import_pivot_com', from_pass: '3f9c1a2b', // carried over: fetched in that pass
+        elements: [el('pridec_historic_COMMalaria', false), el('pridec_historic_COMRespinf', true)] },
+      { task: 'import_pivot_csb', from_pass: null, elements: [] }
     ])
     const wrapper = await mountPage()
 
@@ -551,6 +552,8 @@ describe('Dashboard', () => {
     expect(dialog.findAll('[data-test="approval-problems"]').map(r => r.text())).toEqual(
       ['↳ 1 orgUnits exceed case threshold of 100']) // the flagged line's problem only, the summary not repeated
     expect(dialog.find('[data-test="approval-empty"]').text()).toContain('Nothing fetched') // CSB
+    expect(dialog.findAll('[data-test="approval-carried"]').map(p => p.text())).toEqual([
+      expect.stringContaining('Carried over from pass 3f9c1a2b')]) // COM only: CSB is this pass's (nothing)
     const actions = dialog.find('[data-test="approval-actions"]') // right under the tables, not in the footer
     expect(actions.findAll('button').map(b => [b.text(), b.attributes('disabled') !== undefined])).toEqual([
       ['Reject', true], ['Approve and post 1', false]]) // flagged unchecked; nothing approved yet: nothing to reject

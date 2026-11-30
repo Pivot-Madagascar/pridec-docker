@@ -1386,6 +1386,19 @@ def test_a_carried_item_is_relaunched_only_with_confirmation_and_carries_on_to_t
     assert carried["import_pivot_com"] != jobs["import_pivot_com"]  # the relaunch, the most recent success
 
 
+def test_carried_from_follows_a_carried_item_back_to_the_pass_that_ran_it(checkpoint_store, month):
+    _imports_approved(checkpoint_store)
+    first, state = _new_pass(checkpoint_store)  # import_gee relaunched in the second pass, the others carried
+    checkpoint_store.finish(state["lock"]["job_id"], "success")
+    second, state = _new_pass(checkpoint_store)
+    third = state["pass"]["id"]
+
+    assert checkpoint_store.carried_from(third, "import_pivot_csb")[-1] == first  # through the second pass or not
+    assert checkpoint_store.carried_from(second, "import_pivot_csb") == [first]
+    assert checkpoint_store.carried_from(first, "import_pivot_csb") == []  # it ran there
+    assert checkpoint_store.carried_from(second, "import_gee") == []  # relaunched in the second pass
+
+
 def test_the_first_pass_of_a_cycle_has_nothing_to_carry(checkpoint_store, month):
     _imports_approved(checkpoint_store)
     checkpoint_store.pause()

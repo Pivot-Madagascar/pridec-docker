@@ -70,10 +70,11 @@ def _fetched(imports: FetchedImports) -> dict[str, dict]:
 
 
 def fetched_imports(imports: FetchedImports) -> list[dict]:
-    """Per Pivot import, the elements of its last fetch in the pass (only those, in its list's order): rows and check."""
+    """Per Pivot import, the elements of its last fetch in the pass (only those, in its list's order): rows and check;
+    from_pass: the pass they were fetched in when the import was carried over (None: this pass's own, or nothing)."""
     items = {task: {i["dataElement"]: i for i in imports.load(task)} for task in PIVOT_ELEMENTS}
-    return [{"task": task, "elements": [_element(items[task][name]) for name in names if name in items[task]]}
-            for task, names in PIVOT_ELEMENTS.items()]
+    return [{"task": task, "elements": [_element(items[task][name]) for name in names if name in items[task]],
+             "from_pass": imports.source(task)} for task, names in PIVOT_ELEMENTS.items()]
 
 
 def _element(item: dict) -> dict:

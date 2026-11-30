@@ -139,6 +139,9 @@ export interface GeeVariable {
 export interface FetchedImport {
   task: string // import_pivot_com, import_pivot_csb
   elements: FetchedElement[] // only the elements fetched
+  // Carried over from another pass of the cycle and not fetched again in this one (a failed relaunch included):
+  // the pass whose data is shown. null: this pass's own data, or nothing fetched.
+  from_pass: string | null
 }
 export interface ImportAvailability {
   task: string // import_gee, import_pivot_com, import_pivot_csb
