@@ -75,7 +75,9 @@ Notes:
         json file of forecast configurations. Required keys:
  
         * ``pred_vars``        – list of predictor variable names
-        * ``model_weights``    – DataFrame with columns ``model`` and ``weight``
+        * ``model_weights``    – list of dicts with keys ``model`` and
+                                  ``weight``; must include ``inla``,
+                                  ``glm_nb``, ``ranger``, ``arimax``, ``naive``
         * ``inla_hyper``       – dict of INLA hyper-parameters (optional)
         * ``ranger_hyper``     – dict of ranger hyper-parameters (optional)
         * ``quantile_levels``  – list/array of length 3
@@ -108,7 +110,7 @@ def validate_inputs(
     climate_data: pd.DataFrame,
     orgunit_poly: gpd.GeoDataFrame,
     external_data: pd.DataFrame | None = None
-) -> bool | dict[str, Any]:
+) -> ValidationResult:
     """Validate input data for a PRIDE-C forecasting workflow.
 
     Parameters
@@ -117,7 +119,9 @@ def validate_inputs(
         Dictionary of forecast configurations. Required keys:
 
         * ``pred_vars``        – list of predictor variable names
-        * ``model_weights``    – DataFrame with columns ``model`` and ``weight``
+        * ``model_weights``    – list of dicts with keys ``model`` and
+                                  ``weight``; must include ``inla``,
+                                  ``glm_nb``, ``ranger``, ``arimax``, ``naive``
         * ``inla_hyper``       – dict of INLA hyper-parameters (optional)
         * ``ranger_hyper``     – dict of ranger hyper-parameters (optional)
         * ``quantile_levels``  – list/array of length 3
@@ -134,17 +138,28 @@ def validate_inputs(
         DataFrame with columns ``orgUnit``, ``period``, ``dataElement``,
         ``value``.
     orgunit_poly:
-        GeoDataFrame with at least an ``orgUnit`` column.
+        GeoDataFrame with at least an ``orgUnit`` column. Every orgUnit in
+        the combined input data must have a polygon.
     external_data:
         Optional DataFrame with columns ``orgUnit``, ``period``, and any
         predictor variables specified in ``config``.
-    return_inputs:
-        If ``True``, return a dict of validated / processed inputs instead of
-        ``True``.
 
     Returns
     -------
-    ``True`` on success, ``False`` on error.
+    ValidationResult
+        ``success`` is always ``True``. ``messages`` lists the defaults that
+        were applied. ``config`` is the updated config. ``input_data`` is the
+        wide-format table of disease, climate and external variables per
+        ``orgUnit``/``period``, limited to orgUnits in ``disease_data``.
+        ``graph_poly`` is ``orgunit_poly`` with an added ``org_ID`` column.
+
+    Raises
+    ------
+    ValidationError
+        If any check fails. ``errors`` lists every problem found and
+        ``messages`` lists any defaults applied. If required columns are
+        missing, validation stops after the column checks, so later
+        data checks are not reported on that run.
     """
 
     errors: list[str] = []
@@ -252,8 +267,12 @@ def validate_inputs(
     missing = missing_columns(orgunit_poly, ["orgUnit"])
     if missing:
         errors.append(
-            "\nERROR: Columns missing from orgunit_poly: " + ", ".join(missing)
+            "ERROR: Columns missing from orgunit_poly: " + ", ".join(missing)
         )
+
+    # exit if basic columns are missing
+    if errors:
+        raise ValidationError(errors=errors, messages=messages)
 
     # Coerce period to str in all datasets ---------------------------
     if external_data is not None:
