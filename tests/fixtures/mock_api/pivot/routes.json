@@ -1,0 +1,76 @@
+{
+ "_note": "Recorded by tests/tools/record_fixtures.py; values are scrambled.",
+ "_recorded_with": {},
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:lq38tLcfEi7"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__lq38tLcfEi7.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:vduU8d1GZbW"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__vduU8d1GZbW.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:hJ5pa6wO4nJ"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__hJ5pa6wO4nJ.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:DjsQEzPDAoN"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__DjsQEzPDAoN.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:NU6LJrW5OtP"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__NU6LJrW5OtP.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:eHrqdPNZW6m"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__eHrqdPNZW6m.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:uw5yUgtSYfQ"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__uw5yUgtSYfQ.json",
+   "content_type": "application/json"
+  }
+ ]
+}

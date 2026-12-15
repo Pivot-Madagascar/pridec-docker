@@ -1,0 +1,4 @@
+# Test dependencies. Installs the ETL's own requirements so the in-process tests run against
+# the same pivot_dhis_tools / pridec_gee versions as the Docker image.
+-r ../etl/requirements.txt
+pytest>=8

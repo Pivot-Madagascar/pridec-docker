@@ -1,0 +1,15 @@
+# Override used by the container tests: build both services from the current source and tag
+# them :test, so tests never run a stale or release image (and never overwrite release tags).
+#   docker compose -f compose.yaml -f tests/compose.test.yaml build etl forecast
+# Relative paths resolve from the first file's directory (the repo root).
+services:
+  etl:
+    image: pridec_etl:test
+    build:
+      context: ./etl
+      dockerfile: Dockerfile
+  forecast:
+    image: pridec_forecast:test
+    build:
+      context: ./forecast
+      dockerfile: Dockerfile
