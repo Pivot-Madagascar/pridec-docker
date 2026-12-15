@@ -2,7 +2,7 @@
 set -e
 
 TASK="$1"
-shift || true  
+if [ $# -gt 0 ]; then shift; fi 
 
 # Function to print usage/help
 print_usage() {
