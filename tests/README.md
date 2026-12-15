@@ -36,7 +36,7 @@ plus the non-Docker parts of `test_cli_sh.py` / `forecast/test_cli_r.py`)
   the library function with the right arguments; library errors fail the task and write no output.
   The library functions are replaced with `autospec` mocks, so a call with arguments the real
   `pivot_dhis_tools` / `pridec_gee` function does not accept still fails.
-- The Python input validator, on the simulated data in `assets/test/inputs`.
+- The Python input validator, on the simulated data in `assets/test/inputs`. [This will be migrated to pivot_dhis_tools eventually]
 
 **Containers** (`--docker`): `test_docker_tasks.py`, `forecast/test_*.py`
 
@@ -73,8 +73,8 @@ require a query parameter to contain some text (e.g. `"match": {"dimension": "dx
 most specific match wins and unmatched requests get a 404. `_recorded_with` holds the
 `PARENT_OU` / `OU_LEVEL` / `DISEASE_CODE` the fixtures belong to, and the container tests use those values.
 
-The fixtures in the repo now are hand-written seeds. To replace them with responses recorded from
-your local instance:
+The fixtures are recorded from real instances, except the `build_analytics` ones, which are
+hand-written. To re-record them from the instances in `.env.testcli`:
 
 ```sh
 test-venv/bin/python tests/tools/record_fixtures.py   # reads .env.testcli
@@ -86,7 +86,7 @@ The recorder runs the tasks with `DRYRUN=true` through a recording proxy. It kee
 (`--keep`), drops analytics `metaData` (names), scrambles numeric values (`--no-scramble` to
 keep the real ones, but don't commit that), and replaces e-mail addresses. Tokens are never written.
 `update_key` still writes to DHIS2 (see known issues below). `build_analytics` is not recorded;
-its seed routes are kept.
+its hand-written routes are kept.
 
 In a test, `mock_dhis2.fail("GET", "/api/analytics.json", status=500)` makes one endpoint fail,
 and `mock_dhis2.add_route(...)` adds a one-off response.
@@ -104,9 +104,6 @@ and `mock_dhis2.add_route(...)` adds a one-off response.
 These are marked `xfail(strict=True)`. They are reported but don't fail the run, and they start
 failing as soon as the bug is fixed, so the marker gets removed.
 
-- `etl/scripts/validate_inputs.py`: a missing column (e.g. `period` in `external_data`) is
-  recorded as an error, but validation carries on and crashes with a `KeyError`. The CLI then exits 1
-  with a traceback instead of 2 with the message.
 - `pivot_dhis_tools.update_dataStoreKey` (`update_key`) ignores `dryRun` and always sends the PUT,
   and it logs HTTP errors without raising, so a failed update exits 0. Both need fixing in
   `pivot_dhis_tools`.
