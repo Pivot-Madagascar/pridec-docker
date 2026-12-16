@@ -1,0 +1,6 @@
+{
+ "httpStatus": "OK",
+ "response": {
+  "relativeNotifierEndpoint": "/api/system/tasks/ANALYTICS_TABLE/mockjob0001"
+ }
+}

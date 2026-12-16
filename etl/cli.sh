@@ -1,8 +1,8 @@
 #!/bin/sh
 set -e
 
-TASK="$1"
-shift || true  
+TASK=$1
+if [ $# -gt 0 ]; then shift; fi 
 
 # Function to print usage/help
 print_usage() {

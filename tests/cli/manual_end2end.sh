@@ -12,28 +12,28 @@ set -e
 #build etl image and ensure it is newest version
 docker compose -f compose-build.yaml build etl
 
-docker compose run --env-from-file .env.docker --rm etl -h
+docker compose run --env-from-file .env.testcli --rm etl -h
 
-docker compose run --env-from-file .env.docker --env DRYRUN="true" --rm etl import_gee
-docker compose run --env-from-file .env.docker --rm etl import_pivot_com
-docker compose run --env-from-file .env.docker --rm etl import_pivot_csb
+docker compose run --env-from-file .env.testcli --env DRYRUN="true" --rm etl import_gee
+docker compose run --env-from-file .env.testcli --rm etl import_pivot_com
+docker compose run --env-from-file .env.testcli --rm etl import_pivot_csb
 
-docker compose run --env-from-file .env.docker --rm etl build_analytics
+docker compose run --env-from-file .env.testcli --rm etl build_analytics
 
-#check DISEASECODE in .env.docker
-docker compose run --env-from-file .env.docker --rm etl fetch_climate
-docker compose run --env-from-file .env.docker --rm etl fetch_disease
-docker compose run --env-from-file .env.docker --rm etl fetch_geojson
+#check DISEASECODE in .env.testcli
+docker compose run --env-from-file .env.testcli --rm etl fetch_climate
+docker compose run --env-from-file .env.testcli --rm etl fetch_disease
+docker compose run --env-from-file .env.testcli --rm etl fetch_geojson
 #copy external_data and config from assets and past into inputs
 
-docker compose run --env-from-file .env.docker --rm etl validate_inputs
+docker compose run --env-from-file .env.testcli --rm etl validate_inputs
 
 docker compose run --rm forecast -h
-docker compose run --env-from-file .env.docker --rm forecast forecast
+docker compose run --env-from-file .env.testcli --rm forecast forecast
 
-docker compose run --env-from-file .env.docker --env ALERT_NAME="CSBMalaria" --rm etl calc_orgUnit_alerts
+docker compose run --env-from-file .env.testcli --env ALERT_NAME="CSBMalaria" --rm etl calc_orgUnit_alerts
 
 #will error if it doesn't match CSB alert name
-docker compose run --env-from-file .env.docker --rm etl post_forecast
+docker compose run --env-from-file .env.testcli --rm etl post_forecast
 
 

@@ -21,13 +21,16 @@ if args.help:
     print_help()
     exit(0)
 
-from config import DHIS_TOKEN, DHIS_URL,  setup_logging
-from requests.auth import HTTPBasicAuth
+from config import DHIS_TOKEN, DHIS_URL, setup_logging, check_envvars
 import logging
 from pivot_dhis_tools import launch_analytics
 
 setup_logging()
 logger = logging.getLogger("analytics")
+
+check_envvars(required_vars = {
+            'DHIS_TOKEN': DHIS_TOKEN,
+            'DHIS_URL': DHIS_URL})
 
 logger.info("Launching analytics table at %s", DHIS_URL)
 

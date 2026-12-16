@@ -53,5 +53,5 @@ if(report_status){
 } else {
     cli::cli_alert_warning(paste0("WARNING: Forecast created but report failed. Created simple report.",
                             "Investigate", output_dir, "/forecast.json and ", output_dir, "/input_data.RData.",
-                            "Report can be re-run using `docker compose run forecast report-only`."))
+                            "Report can be re-run using `docker compose run forecast report_only`."))
 }

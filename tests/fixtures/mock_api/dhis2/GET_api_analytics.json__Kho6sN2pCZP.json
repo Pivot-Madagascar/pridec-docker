@@ -1,0 +1,68 @@
+{
+ "headers": [
+  {
+   "name": "dx",
+   "column": "Data",
+   "valueType": "TEXT",
+   "type": "java.lang.String",
+   "hidden": false,
+   "meta": true
+  },
+  {
+   "name": "ou",
+   "column": "Organisation unit",
+   "valueType": "TEXT",
+   "type": "java.lang.String",
+   "hidden": false,
+   "meta": true
+  },
+  {
+   "name": "pe",
+   "column": "Period",
+   "valueType": "TEXT",
+   "type": "java.lang.String",
+   "hidden": false,
+   "meta": true
+  },
+  {
+   "name": "value",
+   "column": "Value",
+   "valueType": "NUMBER",
+   "type": "java.lang.Double",
+   "hidden": false,
+   "meta": false
+  }
+ ],
+ "rows": [
+  [
+   "Kho6sN2pCZP",
+   "DDR2w1c1GyE",
+   "202612",
+   "43"
+  ],
+  [
+   "Kho6sN2pCZP",
+   "EE6WwIMgQ0F",
+   "202612",
+   "143"
+  ],
+  [
+   "Kho6sN2pCZP",
+   "M38BJM8ju1A",
+   "202612",
+   "86"
+  ],
+  [
+   "Kho6sN2pCZP",
+   "FGM6Ric1YnC",
+   "202612",
+   "213"
+  ],
+  [
+   "Kho6sN2pCZP",
+   "D9UWDj19ljP",
+   "202612",
+   "99"
+  ]
+ ]
+}

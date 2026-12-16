@@ -1,0 +1,278 @@
+{
+ "headers": [
+  {
+   "name": "dx",
+   "column": "Data",
+   "valueType": "TEXT",
+   "type": "java.lang.String",
+   "hidden": false,
+   "meta": true
+  },
+  {
+   "name": "ou",
+   "column": "Organisation unit",
+   "valueType": "TEXT",
+   "type": "java.lang.String",
+   "hidden": false,
+   "meta": true
+  },
+  {
+   "name": "pe",
+   "column": "Period",
+   "valueType": "TEXT",
+   "type": "java.lang.String",
+   "hidden": false,
+   "meta": true
+  },
+  {
+   "name": "value",
+   "column": "Value",
+   "valueType": "NUMBER",
+   "type": "java.lang.Double",
+   "hidden": false,
+   "meta": false
+  }
+ ],
+ "rows": [
+  [
+   "vduU8d1GZbW",
+   "NGuHJF8vef8",
+   "202611",
+   "9"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGuHJF8vef8",
+   "202610",
+   "8"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGuHJF8vef8",
+   "202608",
+   "11"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGuHJF8vef8",
+   "202609",
+   "8"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGuHJF8vef8",
+   "202606",
+   "15"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGuHJF8vef8",
+   "202607",
+   "12"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGuHJF8vef8",
+   "202604",
+   "32"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGuHJF8vef8",
+   "202605",
+   "23"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGxXvp7qi48",
+   "202609",
+   "3"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGxXvp7qi48",
+   "202608",
+   "8"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGxXvp7qi48",
+   "202607",
+   "9"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGxXvp7qi48",
+   "202606",
+   "23"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGxXvp7qi48",
+   "202605",
+   "4"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGxXvp7qi48",
+   "202604",
+   "14"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGxXvp7qi48",
+   "202611",
+   "10"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGxXvp7qi48",
+   "202610",
+   "4"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NH6km4XsRdx",
+   "202608",
+   "35"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NH6km4XsRdx",
+   "202609",
+   "14"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NH6km4XsRdx",
+   "202604",
+   "23"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NH6km4XsRdx",
+   "202605",
+   "57"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NH6km4XsRdx",
+   "202606",
+   "46"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NH6km4XsRdx",
+   "202607",
+   "9"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NH6km4XsRdx",
+   "202611",
+   "20"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NH6km4XsRdx",
+   "202610",
+   "12"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGk42ableWs",
+   "202609",
+   "5"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGk42ableWs",
+   "202611",
+   "5"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGk42ableWs",
+   "202610",
+   "3"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGk42ableWs",
+   "202608",
+   "5"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGk42ableWs",
+   "202607",
+   "4"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGk42ableWs",
+   "202606",
+   "20"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGk42ableWs",
+   "202605",
+   "17"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGk42ableWs",
+   "202604",
+   "36"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGjuCieFofW",
+   "202604",
+   "19"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGjuCieFofW",
+   "202605",
+   "25"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGjuCieFofW",
+   "202606",
+   "16"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGjuCieFofW",
+   "202607",
+   "13"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGjuCieFofW",
+   "202608",
+   "14"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGjuCieFofW",
+   "202609",
+   "2"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGjuCieFofW",
+   "202611",
+   "2"
+  ],
+  [
+   "vduU8d1GZbW",
+   "NGjuCieFofW",
+   "202610",
+   "5"
+  ]
+ ]
+}

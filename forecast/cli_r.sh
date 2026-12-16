@@ -2,7 +2,7 @@
 set -e
 
 TASK=$1
-shift  #
+if [ $# -gt 0 ]; then shift; fi  # no task given: fall through to print_usage instead of exiting under set -e
 
 print_usage() {
     echo "Usage: docker compose run [docker compose args] forecast <task> [task args]"

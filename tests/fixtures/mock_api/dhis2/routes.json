@@ -1,0 +1,191 @@
+{
+ "_note": "Recorded by tests/tools/record_fixtures.py; values are scrambled.",
+ "_recorded_with": {
+  "PARENT_OU": "VtP4BdCeXIo",
+  "OU_LEVEL": "5",
+  "DISEASE_CODE": "pridec_historic_CSBMalaria"
+ },
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/33/resourceTables/analytics",
+   "body": "resourceTables_analytics.json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/system/tasks/ANALYTICS_TABLE/mockjob0001",
+   "body": "tasks_analytics.json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/organisationUnits.geojson",
+   "status": 200,
+   "body": "GET_api_organisationUnits.geojson.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/dataElements",
+   "match": {
+    "filter": "code:like:pridec_climate"
+   },
+   "status": 200,
+   "body": "GET_api_dataElements__pridec_climate.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:KDpv9QZs3cE"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__KDpv9QZs3cE.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:Uz1dXz5uXQQ"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__Uz1dXz5uXQQ.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:HSunoz64mFZ"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__HSunoz64mFZ.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:hLxKUrydJDX"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__hLxKUrydJDX.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:aeG4ZbMuF14"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__aeG4ZbMuF14.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:YBV3XPvnp24"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__YBV3XPvnp24.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:DAwh6UCktZl"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__DAwh6UCktZl.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:ISr9cPiMngs"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__ISr9cPiMngs.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:v71HS6hm7ud"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__v71HS6hm7ud.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:BOoCHrUvuLA"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__BOoCHrUvuLA.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:Me42WzmMhu7"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__Me42WzmMhu7.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/dataElements",
+   "match": {
+    "filter": "code:like:pridec_historic_CSBMalaria"
+   },
+   "status": 200,
+   "body": "GET_api_dataElements__pridec_historic_CSBMalaria.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:fxlyV7TBKHn"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__fxlyV7TBKHn.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analytics.json",
+   "match": {
+    "dimension": "dx:Kho6sN2pCZP"
+   },
+   "status": 200,
+   "body": "GET_api_analytics.json__Kho6sN2pCZP.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "POST",
+   "path": "/api/dataValueSets",
+   "status": 200,
+   "body": "POST_api_dataValueSets.json",
+   "content_type": "application/json"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/33/dataStore/pridec/pridec_update",
+   "status": 200,
+   "body": "PUT_api_33_dataStore_pridec_pridec_update.json",
+   "content_type": "application/json"
+  }
+ ]
+}
