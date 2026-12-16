@@ -2,7 +2,7 @@
 
 #only works on Unix systems where `pwd` is a valid command
 #path to directory where compose.yaml file is found
-COMPOSE_FILE="/home/mevans/Dropbox/PIVOT/pride-c/appDev/pridec-docker/compose.yaml" #EDIT PATH BEFORE INSTALL
+COMPOSE_FILE="path/to/docker/compose/compose.yaml" #EDIT PATH BEFORE INSTALL
 
 #DO NOT EDIT BELOW HERE -------------------------
 
